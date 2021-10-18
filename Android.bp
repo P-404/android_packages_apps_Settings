@@ -130,6 +130,7 @@ android_library {
         "device-state-schema",
         "dynamiccolors",
         "com.android.text.flags-aconfig-java",
+        "P404Preferences",
     ],
 
     plugins: [

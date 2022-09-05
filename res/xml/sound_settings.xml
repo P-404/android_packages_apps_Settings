@@ -193,6 +193,13 @@
         android:key="system_sounds_and_vibrations_category"
         android:order="-111"
         android:title="@string/system_sounds_and_vibrations_category_title">
+        <org.p404.preference.SystemSettingSwitchPreference
+            android:key="show_app_volume"
+            android:title="@string/app_volume_title"
+            android:summary="@string/app_volume_summary"
+            android:defaultValue="false"
+            android:order="-55"/>
+
         <!-- Dial pad tones -->
         <SwitchPreferenceCompat
             android:key="dtmf_tone"

@@ -77,6 +77,12 @@
             settings:controller="com.android.settings.display.ControlsTrivialPrivacyPreferenceController"/>
 
         <!-- Shortcuts -->
+        <org.p404.preference.SecureSettingSwitchPreference
+            android:key="keyguard_affordance_single_tap"
+            android:title="@string/keyguard_affordance_single_tap_title"
+            android:summary="@string/keyguard_affordance_single_tap_summary"
+            android:defaultValue="false" />
+
         <Preference
             android:key="customizable_lock_screen_quick_affordances"
             android:title="@string/lockscreen_quick_affordances_title"

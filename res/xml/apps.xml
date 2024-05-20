@@ -127,6 +127,13 @@
         android:summary="@string/hide_screen_capture_status_summary"
         settings:controller="com.android.settings.applications.HideScreenCaptureStatusPreferenceController" />
 
+    <Preference
+        android:key="hide_developer_status_settings"
+        android:title="@string/hide_developer_status_title"
+        android:summary="@string/hide_developer_status_summary"
+        android:fragment="com.android.settings.security.HideDeveloperStatusSettings"
+        settings:controller="com.android.settings.security.HideDeveloperStatusPreferenceController" />
+
     <PreferenceCategory
         android:key="advanced_category"
         android:title="@string/advanced_apps"

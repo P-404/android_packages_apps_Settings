@@ -264,4 +264,11 @@
         android:summary="@string/hide_applist_summary"
         android:fragment="com.android.settings.security.HideAppListSettings" />
 
+    <org.p404.preference.GlobalSettingSwitchPreference
+        android:order="96"
+        android:key="no_storage_restrict"
+        android:title="@string/no_storage_restrict_title"
+        android:summary="@string/no_storage_restrict_summary"
+        android:defaultValue="false"/>
+
 </PreferenceScreen>

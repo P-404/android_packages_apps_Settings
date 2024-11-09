@@ -50,6 +50,18 @@
         settings:controller="com.android.settings.gestures.LongPressPowerSensitivityPreferenceController"
     />
 
+    <PreferenceCategory
+        android:key="advanced_reboot_key"
+        android:title="@string/power_menu_advanced_title" >
+
+        <org.p404.preference.SystemSettingSwitchPreference
+            android:key="advanced_reboot"
+            android:title="@string/global_actions_advanced_reboot_title"
+            android:summary="@string/global_actions_advanced_reboot_summary"
+            android:defaultValue="false" />
+
+    </PreferenceCategory>
+
     <com.android.settingslib.widget.FooterPreference
         android:key="power_menu_power_volume_up_hint"
         android:title="@string/power_menu_power_volume_up_hint"

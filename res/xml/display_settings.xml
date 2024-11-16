@@ -126,6 +126,12 @@
             android:title="@string/accessibility_text_reading_options_title"
             settings:controller="com.android.settings.accessibility.TextReadingFragmentForDisplaySettingsController"/>
 
+	<Preference
+            android:key="network_traffic_settings"
+            android:title="@string/network_traffic_settings_title"
+            android:summary="@string/network_traffic_settings_summary"
+            android:fragment="com.android.settings.display.NetworkTrafficSettings" />
+
         <com.android.settingslib.PrimarySwitchPreference
             android:key="qs_show_data_usage"
             android:title="@string/qs_data_usage_title"

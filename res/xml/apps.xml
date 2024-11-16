@@ -121,6 +121,12 @@
         android:summary="@string/window_ignore_secure_summary"
         settings:controller="com.android.settings.applications.WindowIgnoreSecurePreferenceController" />
 
+    <SwitchPreferenceCompat
+        android:key="hide_screen_capture_status"
+        android:title="@string/hide_screen_capture_status_title"
+        android:summary="@string/hide_screen_capture_status_summary"
+        settings:controller="com.android.settings.applications.HideScreenCaptureStatusPreferenceController" />
+
     <PreferenceCategory
         android:key="advanced_category"
         android:title="@string/advanced_apps"

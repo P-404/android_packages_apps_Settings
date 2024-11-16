@@ -20,4 +20,8 @@
     <!-- App list -->
     <string name="search">Search</string>
     <string name="search_apps">Search apps</string>
+
+    <!-- Ignore secure flag -->
+    <string name="window_ignore_secure_title">Ignore window secure flags</string>
+    <string name="window_ignore_secure_summary">Remove screenshot / screenrecord limits for all applications</string>
 </resources>

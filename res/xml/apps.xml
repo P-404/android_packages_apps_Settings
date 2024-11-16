@@ -115,6 +115,12 @@
         android:title="@string/special_access"
         android:order="20"/>
 
+    <SwitchPreferenceCompat
+        android:key="window_ignore_secure"
+        android:title="@string/window_ignore_secure_title"
+        android:summary="@string/window_ignore_secure_summary"
+        settings:controller="com.android.settings.applications.WindowIgnoreSecurePreferenceController" />
+
     <PreferenceCategory
         android:key="advanced_category"
         android:title="@string/advanced_apps"

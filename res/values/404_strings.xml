@@ -81,4 +81,12 @@
     <string name="qs_show_brightness_both">Show in QS &amp; Quick QS Panel</string>
     <string name="qs_brightness_position_position_title">Move to bottom</string>
     <string name="qs_brightness_position_position_summary">Show brightness slider in the bottom of QS panel</string>
+
+    <!-- Battery Share -->
+    <string name="keywords_battery_share">share, battery share</string>
+    <string name="battery_share_title">Battery Share</string>
+    <string name="battery_share_summary">Charge other devices by placing them on the back of your device</string>
+    <string name="battery_share_limit_title">Stop sharing battery when device reaches:</string>
+    <string name="battery_share_state_on">On</string>
+    <string name="battery_share_state_off">Off</string>
 </resources>

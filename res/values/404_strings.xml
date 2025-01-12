@@ -36,4 +36,8 @@
     <!-- Hide applist -->
     <string name="hide_applist_title">Hide applist</string>
     <string name="hide_applist_summary">Prevent apps from checking selected apps from appslist</string>
+
+    <!-- aptX Settings -->
+    <string name="connected_device_codec_preference">Qualcomm® aptX™ preferences</string>
+    <string name="connected_device_codec_preference_summary">Settings for configuring Qualcomm® aptX™ audio codec</string>
 </resources>

@@ -8,4 +8,15 @@
         <item>com.android.systemui</item>
         <item>com.android.shell</item>
     </string-array>
+
+    <!-- Apps list to hide from Hide applist setting -->
+    <string-array name="hide_applist_hidden_apps" translatable="false">
+        <item>android</item>
+        <item>com.android.settings</item>
+        <item>com.android.systemui</item>
+        <item>com.android.shell</item>
+        <item>com.android.chrome</item>
+        <item>com.android.webview</item>
+        <item>com.google.android.webview</item>
+    </string-array>
 </resources>

@@ -134,6 +134,12 @@
         android:fragment="com.android.settings.security.HideDeveloperStatusSettings"
         settings:controller="com.android.settings.security.HideDeveloperStatusPreferenceController" />
 
+    <Preference
+        android:key="hide_applist_setting"
+        android:title="@string/hide_applist_title"
+        android:summary="@string/hide_applist_summary"
+        android:fragment="com.android.settings.security.HideAppListSettings" />
+
     <PreferenceCategory
         android:key="advanced_category"
         android:title="@string/advanced_apps"

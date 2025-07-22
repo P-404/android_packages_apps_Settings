@@ -145,6 +145,12 @@
         android:summary="@string/keybox_data_summary"
         android:defaultValue=""/>
 
+    <com.android.settings.applications.PifDataPreference
+        android:key="pif_data_setting"
+        android:title="@string/pif_data_title"
+        android:summary="@string/pif_data_summary"
+        android:defaultValue=""/>
+
     <PreferenceCategory
         android:key="advanced_category"
         android:title="@string/advanced_apps"

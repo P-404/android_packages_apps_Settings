@@ -126,20 +126,13 @@
             android:title="@string/accessibility_text_reading_options_title"
             settings:controller="com.android.settings.accessibility.TextReadingFragmentForDisplaySettingsController"/>
 
-        <org.p404.preference.SecureSettingSwitchPreference
+        <com.android.settingslib.PrimarySwitchPreference
             android:key="qs_show_data_usage"
-            android:title="@string/qs_show_data_usage_title"
+            android:title="@string/qs_data_usage_title"
             android:summary="@string/qs_show_data_usage_summary"
-            android:defaultValue="true" />
-
-        <org.p404.preference.SecureSettingListPreference
-            android:key="qs_data_usage_cycle_type"
-            android:dependency="qs_show_data_usage"
-            android:title="@string/qs_data_usage_cycle_type_title"
-            android:summary="@string/qs_data_usage_cycle_type_summary"
-            android:entries="@array/qs_data_usage_cycle_type_entries"
-            android:entryValues="@array/qs_data_usage_cycle_type_values"
-            android:defaultValue="0" />
+            android:defaultValue="true"
+            android:fragment="com.android.settings.display.QSDataUsageSettings" 
+            settings:controller="com.android.settings.display.QSDataUsagePreferenceController" />
     </PreferenceCategory>
 
     <PreferenceCategory

@@ -18,10 +18,15 @@ package com.android.settings.display;
 
 import android.os.Bundle;
 
-import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.internal.logging.nano.MetricsProto;
 
+import com.android.settings.R;
+import com.android.settings.SettingsPreferenceFragment;
+import com.android.settings.search.BaseSearchIndexProvider;
+
+import com.android.settingslib.search.SearchIndexable;
+
+@SearchIndexable
 public class NetworkTrafficSettings extends SettingsPreferenceFragment {
 
     private static final String TAG = "NetworkTrafficSettings";
@@ -36,4 +41,7 @@ public class NetworkTrafficSettings extends SettingsPreferenceFragment {
     public int getMetricsCategory() {
         return MetricsProto.MetricsEvent.P404;
     }
+
+    public static final BaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER =
+            new BaseSearchIndexProvider(R.xml.network_traffic_settings);
 }

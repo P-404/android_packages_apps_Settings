@@ -49,4 +49,9 @@
     <string name="pif_data_title">Select PIF JSON to spoof</string>
 
     <string name="pif_data_summary">Select PIF JSON used for prop attestation spoofing for google mobile services and play store. Click the delete button in order to reset the PIF data props and use dynamic PIF props which are used by default.</string>
+
+    <!-- Double tap to sleep -->
+    <string name="double_tap_screen_to_sleep_title">Double tap to turn off screen</string>
+    <string name="double_tap_screen_to_sleep_summary">Double tap an empty space on the lock screen to turn off the screen.</string>
+    <string name="keywords_double_tap_screen_to_sleep">double tap to sleep, lock screen</string>
 </resources>

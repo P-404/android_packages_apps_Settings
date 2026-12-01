@@ -41,6 +41,7 @@ import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
+import com.android.settingslib.widget.SliderPreference;
 
 import org.p404.preference.CustomDialogPreference;
 import org.p404.preference.SystemSettingDropDownPreference;
@@ -66,10 +67,12 @@ public class ChargingControlSettings extends SettingsPreferenceFragment implemen
     private SystemSettingDropDownPreference mChargingControlModePref;
     private StartTimePreference mChargingControlStartTimePref;
     private TargetTimePreference mChargingControlTargetTimePref;
-    private ChargingLimitPreference mChargingControlLimitPref;
+    private SliderPreference mChargingControlLimitPref;
 
     private HealthInterface mHealthInterface;
 
+    private static final int CHARGING_CONTROL_LIMIT_MIN = 70;
+    private static final int CHARGING_CONTROL_LIMIT_MAX = 100;
     private static final int MENU_RESET = Menu.FIRST;
 
     @Override
@@ -94,6 +97,13 @@ public class ChargingControlSettings extends SettingsPreferenceFragment implemen
         mChargingControlLimitPref = prefSet.findPreference(CHARGING_CONTROL_LIMIT_PREF);
 
         if (mChargingControlLimitPref != null) {
+            mChargingControlLimitPref.setOnPreferenceChangeListener(this);
+            mChargingControlLimitPref.setUpdatesContinuously(true);
+            mChargingControlLimitPref.setMin(CHARGING_CONTROL_LIMIT_MIN);
+            mChargingControlLimitPref.setMax(CHARGING_CONTROL_LIMIT_MAX);
+            mChargingControlLimitPref.setSliderIncrement(1);
+            mChargingControlLimitPref.setHapticFeedbackMode(
+                    SliderPreference.HAPTIC_FEEDBACK_MODE_ON_ENDS);
             if (mHealthInterface.allowFineGrainedSettings()) {
                 mChargingControlModePref.setEntries(concatStringArrays(
                         mChargingControlModePref.getEntries(),
@@ -164,8 +174,8 @@ public class ChargingControlSettings extends SettingsPreferenceFragment implemen
         }
 
         if (mChargingControlLimitPref != null) {
-            mChargingControlLimitPref.setValue(
-                    mChargingControlLimitPref.getSetting());
+            mChargingControlLimitPref.setValue(mHealthInterface.getLimit());
+            updateChargingLimitSummary(mChargingControlLimitPref.getValue());
         }
     }
 
@@ -241,8 +251,23 @@ public class ChargingControlSettings extends SettingsPreferenceFragment implemen
             final int chargingControlMode = Integer.parseInt((String) objValue);
             mHealthInterface.setMode(chargingControlMode);
             refreshUi(chargingControlMode);
+        } else if (preference == mChargingControlLimitPref) {
+            final int chargingLimit = (Integer) objValue;
+            if (mHealthInterface.setLimit(chargingLimit)) {
+                updateChargingLimitSummary(chargingLimit);
+                return true;
+            }
+            return false;
         }
         return true;
+    }
+
+    private void updateChargingLimitSummary(final int limit) {
+        if (mChargingControlLimitPref != null) {
+            final String limitStr = String.format("%d%%", limit);
+            mChargingControlLimitPref.setSummary(limitStr);
+            mChargingControlLimitPref.setSliderStateDescription(limitStr);
+        }
     }
 
     private void resetToDefaults() {

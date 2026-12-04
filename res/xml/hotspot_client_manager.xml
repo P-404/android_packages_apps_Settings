@@ -18,9 +18,15 @@
 <PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <com.android.settings.wifi.tether.preference.WifiTetherClientLimitPreference
+    <com.android.settingslib.widget.SliderPreference
         android:key="client_limit"
-        android:title="@string/wifi_hotspot_client_limit_title" />
+        android:title="@string/wifi_hotspot_client_limit_title"
+        android:persistent="false"
+        app:isPreferenceVisible="false"
+        app:min="1"
+        app:seekBarIncrement="1"
+        app:showSeekBarValue="true"
+        app:updatesContinuously="false" />
 
     <PreferenceCategory
         android:key="connected_client_list"

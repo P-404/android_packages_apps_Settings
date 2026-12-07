@@ -17,4 +17,7 @@
     <!-- Project 404 version -->
     <string name="p404_version_title">Project 404 version</string>
 
+    <!-- App list -->
+    <string name="search">Search</string>
+    <string name="search_apps">Search apps</string>
 </resources>

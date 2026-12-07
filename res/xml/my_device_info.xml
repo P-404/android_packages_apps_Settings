@@ -41,10 +41,20 @@
             settings:controller="com.android.settings.deviceinfo.DeviceNamePreferenceController"
             settings:enableCopying="true"/>
 
+        <!-- Project 404 version -->
+        <Preference
+            android:key="p404_display_version"
+            android:order="2"
+            android:title="@string/p404_version_title"
+            android:summary="@string/summary_placeholder"
+            settings:enableCopying="true"
+            settings:searchable="false"
+            settings:controller="com.android.settings.deviceinfo.firmwareversion.P404DisplayVersionPreferenceController"/>
+
         <!-- Account name -->
         <Preference
             android:key="branded_account"
-            android:order="2"
+            android:order="3"
             android:title="@string/my_device_info_account_preference_title"
             android:summary="@string/summary_placeholder"
             settings:enableCopying="true"
@@ -53,7 +63,7 @@
         <!-- Phone number -->
         <Preference
             android:key="phone_number"
-            android:order="3"
+            android:order="4"
             android:title="@string/status_number"
             android:summary="@string/summary_placeholder"
             settings:isPreferenceVisible="@bool/config_show_sim_info"

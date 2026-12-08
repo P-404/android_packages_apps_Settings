@@ -40,7 +40,7 @@ class HideDeveloperStatusSettings: AppListFragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setDisplayCategory(CATEGORY_BOTH)
+        setDisplayCategory(CATEGORY_USER_ONLY)
         activityManager = requireContext().getSystemService(ActivityManager::class.java) as ActivityManager
         val blackListedPackages = requireContext().resources.getStringArray(
             R.array.hide_developer_status_hidden_apps)

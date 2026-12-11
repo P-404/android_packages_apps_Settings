@@ -368,6 +368,17 @@ public class UdfpsEnrollEnrollingView extends GlifLayout {
         fingerprintView.setPadding(0, -layoutLottieAnimationPadding,
                 0, layoutLottieAnimationPadding);
 
+        // The container sits at the bottom of the content, so the hint animation only
+        // clears the progress ring when the sensor is low on the screen. Place it in the
+        // free space between the header and the ring instead.
+        final View lottie = findViewById(R.id.illustration_lottie);
+        if (lottie != null) {
+            final View.OnLayoutChangeListener listener =
+                    (v, l, t, r, b, ol, ot, or, ob) -> placeLottieAboveRing(lottie);
+            lottie.addOnLayoutChangeListener(listener);
+            mUdfpsEnrollView.addOnLayoutChangeListener(listener);
+        }
+
         // TODO(b/260970216) Instead of hiding the description text view, we should
         //  make the header view scrollable if the text is too long.
         // If description text view has overlap with udfps progress view, hide it.
@@ -380,6 +391,34 @@ public class UdfpsEnrollEnrollingView extends GlifLayout {
                 }
             });
         }
+    }
+
+    private void placeLottieAboveRing(View lottie) {
+        final UdfpsOverlayParams params = mUdfpsEnrollView.getOverlayParams();
+        final View content = (View) findViewById(R.id.layout_container).getParent();
+        if (params == null || params.getRotation() != Surface.ROTATION_0
+                || lottie.getHeight() == 0 || mUdfpsEnrollView.getHeight() == 0) {
+            return;
+        }
+        final int[] location = new int[2];
+        content.getLocationOnScreen(location);
+        final int gapTop = location[1];
+        // The enroll view is the sensor padded by the ring radius on every side.
+        mUdfpsEnrollView.getLocationOnScreen(location);
+        final int gapBottom = location[1];
+        lottie.getLocationOnScreen(location);
+        // The location includes the current translation, so remove it first.
+        final float left = location[0] - lottie.getTranslationX();
+        final float top = location[1] - lottie.getTranslationY();
+        final int height = lottie.getHeight();
+        final float scale = Math.max(0f, Math.min(1f, (gapBottom - gapTop) / (float) height));
+        lottie.setPivotX(lottie.getWidth() / 2f);
+        lottie.setPivotY(height / 2f);
+        lottie.setScaleX(scale);
+        lottie.setScaleY(scale);
+        lottie.setTranslationX(params.getSensorBounds().centerX()
+                - (left + lottie.getWidth() / 2f));
+        lottie.setTranslationY((gapTop + gapBottom) / 2f - (top + height / 2f));
     }
 
     private void setOnHoverListener() {

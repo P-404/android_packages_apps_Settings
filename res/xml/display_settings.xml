@@ -42,18 +42,11 @@
             settings:userRestriction="no_config_brightness"
             settings:controller="com.android.settings.display.AutoBrightnessPreferenceController" />
 
-	<org.p404.preference.SystemSettingListPreference
+        <org.p404.preference.SystemSettingSwitchPreference
             android:key="qs_show_brightness"
             android:title="@string/qs_show_brightness_title"
-            android:entries="@array/qs_show_brightness_entries"
-            android:entryValues="@array/qs_show_brightness_values"
-            android:defaultValue="1" />
-
-        <org.p404.preference.SystemSettingSwitchPreference
-            android:key="qs_brightness_position_bottom"
-            android:title="@string/qs_brightness_position_position_title"
-            android:summary="@string/qs_brightness_position_position_summary" 
-            android:defaultValue="false" />
+            android:summary="@string/qs_show_brightness_summary"
+            android:defaultValue="true" />
 
         <com.android.settingslib.PrimarySwitchPreference
             android:fragment="com.android.settings.display.HdrBrightnessSettings"

@@ -38,6 +38,7 @@ import android.window.OnBackInvokedCallback;
 import androidx.core.view.ViewCompat;
 import androidx.fragment.app.FragmentManager;
 
+import com.android.internal.app.LocalePicker;
 import com.android.internal.app.LocalePickerWithRegion;
 import com.android.internal.app.LocaleStore;
 import com.android.settings.R;
@@ -62,6 +63,8 @@ public class LocalePickerWithRegionActivity extends SettingsBaseActivity
     private static final int DISPOSE = -1;
     private static final int SHOW_DIALOG_FOR_SYSTEM_LANGUAGE = 0;
     private static final int SHOW_DIALOG_FOR_PREFERRED_LANGUAGE = 1;
+    private static final String ACTION_SETUP_WIZARD_LOCALE_PICKER =
+            "com.google.android.settings.localepicker.LOCALE_REGION_PICKER";
 
     private LocalePickerWithRegion mSelector;
 
@@ -73,7 +76,7 @@ public class LocalePickerWithRegionActivity extends SettingsBaseActivity
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         getActionBar().setDisplayHomeAsUpEnabled(true);
-        setTitle(R.string.add_a_language);
+        setTitle(isForSetupWizard() ? R.string.language_selection_title : R.string.add_a_language);
         LocaleList explicitLocales = null;
         if (isDeviceDemoMode()) {
             Bundle bundle = getIntent().getExtras();
@@ -119,6 +122,13 @@ public class LocalePickerWithRegionActivity extends SettingsBaseActivity
 
     @Override
     public void onLocaleSelected(LocaleStore.LocaleInfo locale) {
+        if (isForSetupWizard()) {
+            // P404: Pixel Setup Wizard only looks at the system's language once this returns.
+            LocalePicker.updateLocale(locale.getLocale());
+            setResult(RESULT_OK);
+            finish();
+            return;
+        }
         if (Flags.regionalPreferencesApiEnabled()) {
             int index = indexOfSameLanguageAndScript(locale.getLocale());
             switch(getDialogEvent(index)) {
@@ -211,6 +221,11 @@ public class LocalePickerWithRegionActivity extends SettingsBaseActivity
             setResult(RESULT_CANCELED);
             finish();
         }
+    }
+
+    /** P404: started by Pixel Setup Wizard to pick the language (the manifest's alias). */
+    private boolean isForSetupWizard() {
+        return ACTION_SETUP_WIZARD_LOCALE_PICKER.equals(getIntent().getAction());
     }
 
     private boolean isDeviceDemoMode() {

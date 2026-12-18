@@ -1160,6 +1160,18 @@ SPDX-License-Identifier: BSD-3-Clause-Clear -->
                   android:theme="@style/Theme.LocalePickerWithRegionActivity">
         </activity>
 
+        <!-- P404: Pixel Setup Wizard's language picker, for callers that may change the configuration. -->
+        <activity-alias android:name=".localepicker.SetupWizardLocalePickerActivity"
+                  android:targetActivity=".localepicker.LocalePickerWithRegionActivity"
+                  android:excludeFromRecents="true"
+                  android:exported="true"
+                  android:permission="android.permission.CHANGE_CONFIGURATION">
+            <intent-filter>
+                <action android:name="com.google.android.settings.localepicker.LOCALE_REGION_PICKER" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity-alias>
+
         <activity android:name="Settings$SystemLanguageSettingsActivity"
                   android:label="@string/language_selection_title"
                   android:excludeFromRecents="true"
